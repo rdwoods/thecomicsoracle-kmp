@@ -29,6 +29,6 @@ Kotlin Multiplatform + Compose Multiplatform rewrite of **The Comics Oracle** ta
 ```
 
 ## Remaining Setup
-1. **Firebase App Check:** Implement `AppCheckTokenProvider` in `composeApp/src/androidMain/.../PlatformModule.android.kt` (Play Integrity / Debug with `google-services.json`) and `PlatformModule.ios.kt` (App Attest / Debug with `GoogleService-Info.plist`). The `X-Firebase-AppCheck` header is already sent and redacted in `HttpClientFactory`.
+1. **Firebase App Check (iOS):** Replace `NoOpAppCheckTokenProvider` in `composeApp/src/iosMain/.../PlatformModule.ios.kt` with a real `AppCheckTokenProvider` (App Attest / Debug with `GoogleService-Info.plist`). Until then, iOS requests are sent without the `X-Firebase-AppCheck` header. Android is done: `androidApp` provides `FirebaseAppCheckTokenProvider` through Koin in `ComicsOracleApplication` (Play Integrity in release, Debug provider in debug).
 2. **Persistence:** Replace the in-memory `favorites` `MutableStateFlow` in `ComicsOracleRepositoryImpl` with Room KMP or SQLDelight.
 3. **iOS Xcode project:** Install full Xcode from the App Store, create an iOS App target in `iosApp/` pointing to the existing Swift files, and add a Run Script phase executing `./gradlew :composeApp:embedAndSignAppleFrameworkForXcode`.
